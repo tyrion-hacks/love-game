@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tushar's Love Game 💖</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        text-align: center;
+        padding: 40px;
+    }
+    .box {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        max-width: 500px;
+        margin: auto;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    button {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+        padding: 12px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #ffb6c1;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2 id="question"></h2>
+    <div id="options"></div>
+    <h3 id="result"></h3>
+</div>
+
+<script>
+const questions = [
+    ["who is tushar?", ["wrestler","actor","daddy","plumber"], 2],
+    ["what is my age?", ["17","99","20","18"], 3],
+    ["wt is my fav. food?", ["tithi ka dimmaag!!","momo","pasta","butter chicken"], 3],
+    ["how many inches long :) i m?", ["6.0","5.5","5.9","7 crore"], 2],
+    ["which year i gonna marry?", ["2025","2026","never ;]","jb tm bolo ❤️"], 3]
+];
+
+const prizes = [
+    "🤗 You won a warm hug",
+    "😘 You won a kissi",
+    "💄 You won a makeup kit",
+    "💑 You won a date with me",
+    "❤️ FINAL PRIZE: YOU WON ME ❤️<br>I LOVE YOU BABE 💖"
+];
+
+let i = 0;
+
+function loadQuestion() {
+    if (i >= questions.length) {
+        document.getElementById("question").innerHTML = "💖 Game Completed 💖";
+        document.getElementById("options").innerHTML = "";
+        document.getElementById("result").innerHTML = prizes[prizes.length - 1];
+        return;
+    }
+
+    const q = questions[i];
+    document.getElementById("question").innerText = q[0];
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("result").innerText = "";
+
+    q[1].forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(idx);
+        document.getElementById("options").appendChild(btn);
+    });
+}
+
+function checkAnswer(ans) {
+    if (ans === questions[i][2]) {
+        document.getElementById("result").innerHTML = prizes[i];
+        i++;
+        setTimeout(loadQuestion, 1200);
+    } else {
+        document.getElementById("result").innerHTML = "❌ Wrong answer! Game over 😢";
+        document.getElementById("options").innerHTML = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
